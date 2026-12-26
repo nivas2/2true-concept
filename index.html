@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2True — Telugu Matrimony with in-person verified profiles</title>
 <meta name="description" content="2True is a Telugu matrimony app where every profile is verified in person at a 2True branch in Andhra Pradesh and Telangana.">
-<meta name="theme-color" content="#4A0D19">
+<meta name="theme-color" content="#110B09">
 <meta name="robots" content="noindex, nofollow">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23D4A84B'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='800' font-size='19' text-anchor='middle' fill='%232E0810'%3E2%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23E0A53A'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='800' font-size='19' text-anchor='middle' fill='%23110B09'%3E2%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:title" content="2True — Matrimony, without the fake profiles">
 <meta property="og:description" content="Every profile verified in person at a 2True branch. Concept website.">
@@ -16,409 +16,356 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="images/hero-wide.webp" media="(min-width: 861px)">
-<link rel="preload" as="image" href="images/hero-phone.webp" media="(max-width: 860px)">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="images/muhurtham.webp">
+<script>
+  // the film only runs with motion allowed; without it every scene simply stacks
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("film");
+</script>
 <style>
 :root{
-  --maroon:#6B1426;
-  --maroon-d:#4A0D19;
-  --maroon-dd:#2E0810;
-  --ivory:#FAF6F0;
-  --cream:#F2E9DD;
-  --gold:#D4A84B;
-  --gold-hi:#EBC56F;
-  --ink:#1F1412;
-  --mut:#6E5D53;
-  --line:rgba(31,20,18,.10);
-  --line-d:rgba(250,246,240,.14);
+  --bg:#110B09;
+  --ivory:#F2EBE0;
+  --mut:rgba(242,235,224,.7);
+  --haldi:#E0A53A;
+  --kumkum:#A3172C;
+  --velvet:#4A0812;
+  --line:rgba(242,235,224,.15);
   --sans:"Plus Jakarta Sans",system-ui,sans-serif;
   --te:"Noto Sans Telugu","Plus Jakarta Sans",sans-serif;
-  --r:22px;
+  --gut:max(20px,5vw);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;background:var(--maroon-dd)}
-body{font-family:var(--sans);font-size:17px;line-height:1.65;color:var(--ink);background:var(--ivory);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+html{background:var(--bg)}
+body{font-family:var(--sans);font-size:17px;line-height:1.6;color:var(--ivory);background:var(--bg);overflow-x:hidden;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}
-.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+:focus-visible{outline:2px solid var(--haldi);outline-offset:3px;border-radius:8px}
 .te{font-family:var(--te)}
 
-.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--maroon);background:rgba(107,20,38,.07);padding:7px 14px;border-radius:999px}
-.tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
-.dark .tag,.hero .tag{color:var(--gold-hi);background:rgba(235,197,111,.12)}
-h1,h2,h3{font-weight:800;letter-spacing:-.025em;line-height:1.1}
-h2{font-size:clamp(32px,3.6vw,48px);margin-top:18px}
-.lead{font-size:19px;color:var(--mut);margin-top:16px;max-width:58ch}
-.te-note{font-family:var(--te);font-size:17px;font-weight:500;color:var(--maroon);margin-top:12px}
-.dark{background:var(--maroon-d);color:var(--ivory)}
-.dark .lead{color:#D9C8BB}
-.dark .te-note{color:var(--gold-hi)}
-section{padding:120px 0}
-.center{text-align:center}.center .lead{margin-inline:auto}
+/* film grain over everything */
+body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* type */
+.chap{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--haldi);display:flex;align-items:center;gap:12px}
+.chap::before{content:"";width:28px;height:1.5px;background:var(--haldi)}
+.big{font-weight:800;font-size:clamp(42px,6.6vw,104px);line-height:.96;letter-spacing:-.045em}
+.big em{font-style:normal;color:var(--haldi)}
+.mid{font-weight:800;font-size:clamp(32px,4.2vw,64px);line-height:1.02;letter-spacing:-.035em}
+.te-line{font-family:var(--te);font-weight:600;font-size:clamp(18px,1.7vw,24px);color:var(--haldi);margin-top:18px;line-height:1.5}
+.te-big{font-family:var(--te);font-weight:700;font-size:clamp(28px,3.6vw,54px);line-height:1.35}
+.small{color:var(--mut);font-size:clamp(16px,1.25vw,19px);margin-top:16px;max-width:46ch}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:16px;padding:15px 26px;border-radius:14px;white-space:nowrap;transition:transform .15s,background .2s,box-shadow .2s;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:16px;padding:15px 26px;border-radius:999px;white-space:nowrap;transition:transform .15s,background .2s,box-shadow .2s}
 .btn svg{width:19px;height:19px;flex:none}
-.btn-gold{background:var(--gold);color:var(--maroon-dd);box-shadow:0 10px 24px -12px rgba(140,90,10,.7)}
-.btn-gold:hover{background:var(--gold-hi);transform:translateY(-2px)}
-.btn-ghost{color:var(--ivory);box-shadow:inset 0 0 0 1.5px rgba(250,246,240,.35)}
-.btn-ghost:hover{box-shadow:inset 0 0 0 1.5px var(--ivory)}
-.btn:active{transform:translateY(1px)}
-.btn-sm{padding:10px 18px;font-size:14px;border-radius:12px}
+.btn-haldi{background:var(--haldi);color:var(--bg)}
+.btn-haldi:hover{background:#EDB952;transform:translateY(-2px)}
+.btn-line{box-shadow:inset 0 0 0 1.5px rgba(242,235,224,.4)}
+.btn-line:hover{box-shadow:inset 0 0 0 1.5px var(--ivory)}
+.btn-sm{padding:10px 18px;font-size:14px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
 
-/* nav */
-.nav{position:fixed;inset:0 0 auto;z-index:50;padding:18px 0;color:var(--ivory);transition:background .3s,padding .3s,box-shadow .3s}
-.nav.solid{background:rgba(46,8,16,.97);padding:12px 0;box-shadow:0 1px 0 var(--line-d)}
-.nav .wrap{display:flex;align-items:center;gap:40px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:-.03em}
-.logo .dot{width:30px;height:30px;border-radius:9px;background:var(--gold);color:var(--maroon-dd);display:grid;place-items:center;font-size:15px;font-weight:800}
-.logo span b{color:var(--gold)}
-.links{display:flex;gap:30px;font-size:15px;font-weight:600;opacity:.88;margin-left:auto}
-.links a:hover{color:var(--gold-hi)}
+/* nav + film progress */
+.progress{position:fixed;top:0;left:0;right:0;height:2px;background:var(--haldi);transform-origin:0 50%;transform:scaleX(0);z-index:61}
+.nav{position:fixed;inset:0 0 auto;z-index:60;padding:18px var(--gut);display:flex;align-items:center;gap:36px;background:linear-gradient(rgba(17,11,9,.75),rgba(17,11,9,0))}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;letter-spacing:-.03em}
+.logo .dot{width:30px;height:30px;border-radius:9px;background:var(--haldi);color:var(--bg);display:grid;place-items:center;font-size:15px}
+.logo b{color:var(--haldi)}
+.links{display:flex;gap:28px;font-size:14px;font-weight:600;color:var(--mut);margin-left:auto}
+.links a:hover{color:var(--ivory)}
 
-/* hero */
-.hero{position:relative;min-height:100svh;padding:0;display:flex;align-items:center;color:var(--ivory);background:var(--maroon-dd);overflow:hidden}
-.hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%}
-.hero picture img{object-fit:cover;object-position:right center}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(46,8,16,.9) 0%,rgba(46,8,16,.6) 34%,rgba(46,8,16,0) 56%)}
-.hero .wrap{position:relative;z-index:2;padding:120px 0 80px}
-.hero .copy{max-width:440px}
-.hero h1{font-size:clamp(38px,3.7vw,54px);margin-top:20px}
-.hero h1 span{color:var(--gold-hi)}
-.hero p.sub{font-size:17px;color:#E4D4C7;margin-top:18px}
-.hero .te-note{font-size:18px;color:var(--gold-hi)}
-.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
-.trust{display:flex;gap:22px;flex-wrap:wrap;margin-top:36px;font-size:14px;font-weight:600;color:#E4D4C7}
+/* a scene: tall section, its stage sticks while you scroll through it */
+.scene{position:relative;background:var(--bg)}
+.stage{position:relative;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:110px var(--gut) 11svh}
+.film .scene{height:calc(var(--len,260) * 1svh)}
+.film .stage{position:sticky;top:0;height:100svh;min-height:0}
+.plate{position:absolute;inset:0;overflow:hidden}
+.plate picture{display:block;width:100%;height:100%}
+.plate img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,center);filter:saturate(.92) contrast(1.04);will-change:transform}
+.shade{position:absolute;inset:0;pointer-events:none;background:
+  linear-gradient(0deg,var(--bg) 0%,rgba(17,11,9,.82) 24%,rgba(17,11,9,0) 58%),
+  linear-gradient(90deg,rgba(17,11,9,.85) 0%,rgba(17,11,9,.25) 45%,rgba(17,11,9,0) 70%),
+  radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(17,11,9,.6) 100%)}
+.right .shade{background:
+  linear-gradient(0deg,var(--bg) 0%,rgba(17,11,9,.6) 22%,rgba(17,11,9,0) 50%),
+  linear-gradient(270deg,rgba(17,11,9,.94) 0%,rgba(17,11,9,.6) 36%,rgba(17,11,9,0) 62%),
+  radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(17,11,9,.6) 100%)}
+.stage .chap{position:absolute;top:96px;left:var(--gut);z-index:3}
+.beats{position:relative;z-index:2;display:grid;max-width:min(860px,100%)}
+.right .beats{margin-left:auto;max-width:540px}
+.beat{grid-area:1/1;align-self:end}
+.film .beat[data-in]{visibility:hidden}
+.rice{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+
+/* hero copy */
+.hero .tag{display:inline-block;font-size:13px;font-weight:700;color:var(--haldi);border:1px solid rgba(224,165,58,.4);padding:7px 14px;border-radius:999px}
+.hero h1{margin-top:22px;font-size:clamp(40px,4.6vw,72px)}
+.trust{display:flex;gap:20px;flex-wrap:wrap;margin-top:28px;font-size:14px;font-weight:600;color:var(--mut)}
 .trust span{display:flex;align-items:center;gap:8px}
-.trust svg{width:18px;height:18px;color:var(--gold-hi)}
+.trust svg{width:17px;height:17px;color:var(--haldi)}
 
-/* zari divider */
-.zari{height:12px;background:repeating-linear-gradient(90deg,transparent 0 9px,var(--gold) 9px 11px,transparent 11px 20px),linear-gradient(var(--gold),var(--gold)) top/100% 2px no-repeat,linear-gradient(var(--gold),var(--gold)) bottom/100% 2px no-repeat,var(--maroon)}
-
-/* problem */
-.problem-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;margin-top:56px}
-.quotes{display:grid;gap:16px}
-.quote{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px 26px;display:grid;grid-template-columns:44px 1fr;gap:16px;box-shadow:0 20px 40px -30px rgba(60,20,10,.35)}
-.quote .ic{width:44px;height:44px;border-radius:12px;background:rgba(107,20,38,.08);color:var(--maroon);display:grid;place-items:center}
-.quote .ic svg{width:22px;height:22px}
-.quote .q-te{font-family:var(--te);font-weight:600;font-size:18px;color:var(--ink);line-height:1.5}
-.quote .q-en{color:var(--mut);font-size:15px;margin-top:2px}
-.img-card{border-radius:28px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(60,20,10,.55)}
-.img-card img{width:100%;height:100%;object-fit:cover}
-
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:56px;counter-reset:s}
-.step{background:rgba(250,246,240,.05);border:1px solid var(--line-d);border-radius:var(--r);padding:28px 24px;counter-increment:s;position:relative}
-.step::before{content:"0" counter(s);display:block;font-size:14px;font-weight:800;color:var(--gold-hi);letter-spacing:.08em}
-.step h3{font-size:21px;margin-top:22px}
-.step .te{display:block;color:#D9C8BB;font-size:15px;margin-top:10px;line-height:1.6}
-.how-visual{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;margin-top:20px;align-items:stretch}
-.how-visual .img-card{box-shadow:none}
-.how-visual .note{background:var(--maroon);border-radius:28px;padding:36px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
-.how-visual .note p{font-size:22px;font-weight:700;line-height:1.35;letter-spacing:-.01em;max-width:18ch}
-.how-visual .note .te{color:var(--gold-hi);font-weight:500;font-size:16px;margin-top:12px}
-.how-visual .note img{width:52%;align-self:flex-end;margin:-10px -12px -40px 0;filter:drop-shadow(0 20px 24px rgba(0,0,0,.35))}
-
-/* muhurtham */
-.muhurtham{padding:0;height:190svh;background:var(--maroon-dd);position:relative}
-.mu-stage{position:sticky;top:0;height:100svh;overflow:hidden;color:var(--ivory)}
-.mu-stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:35% center}
-.mu-stage::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(46,8,16,.88) 0%,rgba(46,8,16,.45) 40%,transparent 62%)}
-.mu-copy{position:absolute;z-index:2;right:max(20px,calc((100vw - 1180px)/2));top:50%;transform:translateY(-50%);max-width:430px}
-.mu-copy h2{font-size:clamp(32px,3.4vw,46px)}
-.mu-copy p{color:#E4D4C7;margin-top:16px;font-size:18px}
-.tera{position:absolute;inset:0;z-index:3;display:grid;place-items:center;pointer-events:none}
+/* the tera: velvet curtain that opens on load */
+.tera{position:fixed;inset:0;z-index:80;display:grid;place-items:center}
 .tera .half{position:absolute;top:0;bottom:0;width:50.5%;background:
-  linear-gradient(90deg,rgba(0,0,0,.25),transparent 14%,transparent 86%,rgba(0,0,0,.25)),
-  repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 3px,transparent 3px 40px),var(--maroon)}
-.tera .half.l{left:0;box-shadow:inset -2px 0 0 var(--gold)}
-.tera .half.r{right:0;box-shadow:inset 2px 0 0 var(--gold)}
-.tera .kolam,.tera .hint{z-index:1}
-.tera .half::before,.tera .half::after{content:"";position:absolute;left:0;right:0;height:30px;background:repeating-linear-gradient(90deg,transparent 0 13px,var(--gold) 13px 17px,transparent 17px 30px),linear-gradient(var(--gold),var(--gold)) top/100% 3px no-repeat,linear-gradient(var(--gold),var(--gold)) bottom/100% 3px no-repeat}
+  linear-gradient(90deg,rgba(0,0,0,.35),transparent 18%,transparent 82%,rgba(0,0,0,.35)),
+  repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 2px,transparent 2px 34px),
+  linear-gradient(180deg,#5E0B18,var(--velvet) 60%,#33050C)}
+.tera .half.l{left:0;box-shadow:inset -2px 0 0 var(--haldi)}
+.tera .half.r{right:0;box-shadow:inset 2px 0 0 var(--haldi)}
+.tera .half::before,.tera .half::after{content:"";position:absolute;left:0;right:0;height:26px;background:repeating-linear-gradient(90deg,transparent 0 12px,var(--haldi) 12px 15px,transparent 15px 27px),linear-gradient(var(--haldi),var(--haldi)) top/100% 2px no-repeat,linear-gradient(var(--haldi),var(--haldi)) bottom/100% 2px no-repeat}
 .tera .half::before{top:0}.tera .half::after{bottom:0}
-.tera .kolam{width:min(300px,56vw);opacity:.8}
-.tera .hint{position:absolute;bottom:64px;left:0;right:0;text-align:center;font-size:13px;font-weight:700;color:var(--gold-hi);letter-spacing:.06em}
+.tera .mark{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:30px 44px;background:radial-gradient(closest-side,rgba(51,5,12,.97) 60%,rgba(51,5,12,0))}
+.tera .mark svg{width:min(130px,30vw)}
+.tera .mark b{font-size:clamp(50px,6vw,80px);font-weight:800;letter-spacing:-.045em;line-height:1;margin-top:20px}
+.tera .mark b em{font-style:normal;color:var(--haldi)}
+.tera .mark .te{color:var(--haldi);font-size:clamp(16px,1.6vw,20px);font-weight:600;margin-top:12px}
+.tera .pct{margin-top:22px;font-size:12px;font-weight:700;letter-spacing:.2em;color:var(--mut);font-variant-numeric:tabular-nums}
+html:not(.film) .tera{display:none}
 
-/* families / benefits */
-.benefits{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:center}
-.ben-list{display:grid;gap:26px;margin-top:36px}
-.ben{display:grid;grid-template-columns:48px 1fr;gap:16px}
-.ben .ic{width:48px;height:48px;border-radius:14px;background:var(--maroon);color:var(--gold-hi);display:grid;place-items:center}
-.ben .ic svg{width:22px;height:22px}
-.ben h3{font-size:19px}
-.ben p{color:var(--mut);font-size:16px;margin-top:4px}
+/* marquee band */
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding:22px 0;background:var(--bg)}
+.marquee .track{display:flex;width:max-content;animation:mq 42s linear infinite}
+.marquee span{font-weight:800;font-size:clamp(22px,2.4vw,34px);letter-spacing:-.02em;white-space:nowrap;padding-right:34px}
+.marquee .te{font-weight:600;color:var(--haldi)}
+.marquee i{font-style:normal;color:var(--kumkum);padding-right:34px;font-size:clamp(18px,2vw,26px);align-self:center}
+@keyframes mq{to{transform:translateX(-50%)}}
 
-/* branches */
-.branches-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:center}
-.stat{display:flex;align-items:baseline;gap:14px;margin-top:30px}
-.stat b{font-size:84px;line-height:1;font-weight:800;color:var(--gold-hi);letter-spacing:-.04em}
-.stat span{font-size:18px;font-weight:600;line-height:1.4}
-.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
-.chip{border:1px solid var(--line-d);border-radius:12px;padding:10px 16px;font-weight:600;font-size:15px}
-.chip .te{color:#D9C8BB;margin-left:8px;font-weight:500}
+/* steps, benefits, branches */
+.stepno{display:block;font-size:clamp(80px,11vw,170px);font-weight:800;line-height:.85;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px var(--haldi);margin-bottom:10px}
+.bar{position:relative;z-index:2;height:2px;background:var(--line);margin-top:34px;max-width:420px}
+.bar .fill{position:absolute;inset:0;background:var(--haldi);transform-origin:0 50%;transform:scaleX(0)}
+html:not(.film) .bar{display:none}
+.ben{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;margin-top:22px;max-width:540px}
+.ben b{font-size:14px;font-weight:800;color:var(--haldi);padding-top:5px}
+.ben h3{font-size:clamp(19px,1.6vw,23px);font-weight:700;letter-spacing:-.015em}
+.ben p{color:var(--mut);font-size:16px;margin-top:2px}
+.count{display:block;font-size:clamp(110px,15vw,230px);font-weight:800;line-height:.8;letter-spacing:-.06em;color:var(--haldi)}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:600;font-size:15px;background:rgba(17,11,9,.5)}
+.chip .te{color:var(--haldi);margin-left:8px}
 
-/* founder */
-.founder{background:var(--cream)}
-.founder-card{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:start;max-width:920px;margin-inline:auto}
-.founder .mono{width:84px;height:84px;border-radius:24px;background:var(--maroon);color:var(--gold-hi);display:grid;place-items:center;font-weight:800;font-size:28px}
-.founder blockquote{font-size:clamp(22px,2.2vw,30px);font-weight:600;line-height:1.45;letter-spacing:-.015em}
-.founder .who{margin-top:22px;font-size:15px;color:var(--mut)}
-.founder .who b{color:var(--ink)}
+/* founder: the quote lights up word by word */
+.founder .stage{justify-content:center;background:radial-gradient(70% 60% at 50% 50%,#22140F,var(--bg))}
+.founder blockquote{font-weight:700;font-size:clamp(28px,3.6vw,56px);line-height:1.2;letter-spacing:-.03em;max-width:24ch}
+.film .founder blockquote span{opacity:.14}
+.founder .who{margin-top:30px;color:var(--mut);font-size:15px}
+.founder .who b{color:var(--ivory)}
 
 /* faq */
-.faq{max-width:820px;margin:48px auto 0}
-.faq details{border-bottom:1px solid var(--line);padding:22px 0}
-.faq summary{list-style:none;cursor:pointer;font-weight:700;font-size:19px;display:flex;justify-content:space-between;gap:20px}
+.faq{padding:130px var(--gut);border-top:1px solid var(--line)}
+.faq .in{max-width:900px;margin-inline:auto}
+.faq details{border-bottom:1px solid var(--line);padding:24px 0}
+.faq summary{list-style:none;cursor:pointer;font-weight:700;font-size:clamp(18px,1.6vw,22px);display:flex;justify-content:space-between;gap:20px}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font-size:26px;line-height:1;color:var(--maroon);transition:transform .2s}
+.faq summary::after{content:"+";font-size:28px;line-height:1;color:var(--haldi);transition:transform .25s}
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq details p{color:var(--mut);margin-top:12px;max-width:64ch}
 
 /* final */
-.final{padding:110px 0}
-.final-card{background:var(--maroon);border-radius:32px;padding:64px;display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:center;position:relative;overflow:hidden;color:var(--ivory)}
-.final-card::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 90% 50%,rgba(235,197,111,.18),transparent 70%)}
-.final-card>*{position:relative}
-.final-card h2{font-size:clamp(34px,4vw,54px);margin-top:0}
-.final-card .te-note{font-size:19px;color:var(--gold-hi)}
-.mu-copy .te-note{color:var(--gold-hi)}
-.final-card .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px;align-items:center}
-.final-card .phone{font-weight:600;color:#E4D4C7;font-size:15px}
-.final-card img{width:100%;max-width:300px;justify-self:center;filter:drop-shadow(0 24px 30px rgba(0,0,0,.4));animation:bob 5s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-10px)}}
+.final{position:relative;padding:120px var(--gut) 140px;text-align:center;overflow:hidden;background:radial-gradient(60% 55% at 50% 38%,rgba(224,165,58,.16),transparent 70%),var(--bg)}
+.final img{width:min(260px,52vw);margin:0 auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55));animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-12px)}}
+.final .big{margin-top:30px}
+.final .te-line{margin-top:20px}
+.final .ctas{justify-content:center}
+.final .phone{display:block;margin-top:16px;color:var(--mut);font-weight:600;font-size:15px}
 
-footer{background:var(--maroon-dd);color:#C9B5A7;font-size:14px;padding:40px 0}
-footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
-footer .logo{color:var(--ivory);font-size:19px}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding:34px var(--gut);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
 
-.reveal{opacity:0;transform:translateY(28px)}
-.swipe{display:none;font-size:13px;font-weight:600;color:#D9C8BB;margin-top:14px}
-.mbar{display:none;position:fixed;left:16px;right:16px;bottom:14px;z-index:45;transform:translateY(140%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-.mbar.show{transform:none}
-.mbar .btn{width:100%;box-shadow:0 14px 30px -10px rgba(0,0,0,.5)}
-
-@media (max-width:980px){
-  .steps{grid-template-columns:1fr 1fr}
-}
 @media (max-width:860px){
   body{font-size:16px}
-  section{padding:84px 0}
   .links{display:none}
-  .nav .btn-sm span{display:none}
+  .nav{padding:14px 16px}
   .nav .btn-sm{margin-left:auto}
-  .hero{align-items:flex-end}
-  .hero picture img{height:auto;bottom:auto;object-fit:contain;object-position:center top}
-  .hero::after{background:linear-gradient(0deg,rgba(46,8,16,.97) 0%,rgba(46,8,16,.85) 42%,rgba(46,8,16,0) 64%)}
-  .hero .wrap{padding:0 0 48px}
-  .hero .copy{max-width:none}
-  .hero h1{font-size:clamp(34px,9vw,44px)}
-  .hero .ctas .btn{flex:1}
-  .trust{gap:12px 18px}
-  .problem-grid,.benefits,.branches-grid,.how-visual{grid-template-columns:1fr;gap:36px}
-  .problem-grid .img-card{order:-1}
-  .steps{grid-template-columns:1fr}
-  .mu-stage>img{object-position:30% center}
-  .mu-stage::after{background:linear-gradient(0deg,rgba(46,8,16,.97) 0%,rgba(46,8,16,.7) 40%,transparent 62%)}
-  .mu-copy{top:auto;bottom:56px;transform:none;left:20px;right:20px}
-  .founder-card{grid-template-columns:1fr;gap:22px}
-  .final-card{grid-template-columns:1fr;padding:40px 26px;text-align:left}
-  .final-card img{max-width:170px;order:-1;justify-self:start}
-  .final-card .ctas .btn{width:100%}
-  /* phone hero: picture on top at full width, words in its empty lower part */
-  .hero{display:block;min-height:0}
-  .hero::after{display:none}
-  .hero picture{position:relative;display:block;height:auto}
-  .hero picture img{position:relative;inset:auto;width:100%;height:auto}
-  .hero .wrap{padding:0 0 40px;margin-top:-46vw}
-  /* steps swipe sideways, like the four-across row on a laptop */
-  .steps{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:40px -20px 0;padding:0 20px 6px;scrollbar-width:none}
-  .steps::-webkit-scrollbar{display:none}
-  .step{flex:0 0 76%;scroll-snap-align:start}
-  .swipe{display:block}
-  /* phone muhurtham: square crop that keeps both faces, words underneath */
-  .mu-stage{display:flex;flex-direction:column;justify-content:center;padding-top:60px}
-  .mu-stage>img{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:6/5;object-fit:cover;object-position:30% 30%;box-shadow:0 3px 0 var(--gold)}
-  .mu-stage::after{display:none}
-  .mu-copy{position:relative;top:auto;bottom:auto;left:auto;right:auto;transform:none;padding:28px 20px 0;max-width:none}
-  footer{padding-bottom:96px}
-  .mbar{display:flex}
+  .nav .btn-sm span{display:none}
+  .stage{padding:96px 20px 7svh}
+  .stage .chap{top:78px;left:20px}
+  .plate img{object-position:var(--pos-m,var(--pos,center))}
+  .shade,.right .shade{background:
+    linear-gradient(0deg,var(--bg) 0%,rgba(17,11,9,.9) 32%,rgba(17,11,9,.35) 55%,rgba(17,11,9,0) 72%),
+    linear-gradient(180deg,rgba(17,11,9,.55) 0%,rgba(17,11,9,0) 20%)}
+  .right .beats{margin-left:0;max-width:none}
+  .hero h1{font-size:clamp(36px,10vw,48px)}
+  .hero .small{font-size:15px}
+  .hero .trust{display:none}
+  .ctas .btn{flex:1}
+  .stepno{font-size:96px}
+  .faq{padding:90px 20px}
+  .final{padding:90px 20px 110px}
 }
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .reveal{opacity:1;transform:none}
-  .final-card img{animation:none}
-  .tera{display:none}
+@media (max-width:860px) and (max-height:700px){
+  .hero .small{display:none}
 }
+html:not(.film) .beats{display:block}
+html:not(.film) .beat+.beat{margin-top:40px}
 </style>
 </head>
 <body>
+<div class="progress" id="progress"></div>
 
-<header class="nav" id="nav">
-  <div class="wrap">
-    <a href="#top" class="logo" aria-label="2True home"><span class="dot">2</span><span>2<b>True</b></span></a>
-    <nav class="links" aria-label="Main">
-      <a href="#how">How it works</a>
-      <a href="#why">Why 2True</a>
-      <a href="#branches">Branches</a>
-      <a href="#faq">FAQ</a>
-    </nav>
-    <a class="btn btn-gold btn-sm wa" href="https://wa.me/919502718181" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg>
-      <span>Talk to us</span>
-    </a>
-  </div>
+<header class="nav">
+  <a href="#top" class="logo" aria-label="2True home"><span class="dot">2</span><span>2<b>True</b></span></a>
+  <nav class="links" aria-label="Main">
+    <a href="#how">How it works</a>
+    <a href="#families">Why 2True</a>
+    <a href="#branches">Branches</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <a class="btn btn-haldi btn-sm wa" href="https://wa.me/919502718181" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg>
+    <span>Talk to us</span>
+  </a>
 </header>
 
+<!-- the curtain: shows while the first pictures load, then opens -->
+<div class="tera" id="tera" aria-hidden="true">
+  <i class="half l"></i><i class="half r"></i>
+  <div class="mark">
+    <svg viewBox="0 0 200 200" fill="none" stroke="#E0A53A" stroke-width="2">
+      <circle cx="100" cy="100" r="92"/><circle cx="100" cy="100" r="82" stroke-dasharray="2 7"/>
+      <path d="M100 30c14 22 14 36 0 50-14-14-14-28 0-50ZM100 170c-14-22-14-36 0-50 14 14 14 28 0 50ZM30 100c22-14 36-14 50 0-14 14-28 14-50 0ZM170 100c-22 14-36 14-50 0 14-14 28-14 50 0Z"/>
+      <path d="M50 50c24 6 34 16 36 36-20-2-30-12-36-36ZM150 150c-24-6-34-16-36-36 20 2 30 12 36 36ZM150 50c-6 24-16 34-36 36 2-20 12-30 36-36ZM50 150c6-24 16-34 36-36-2 20-12 30-36 36Z"/>
+      <circle cx="100" cy="100" r="9" fill="#E0A53A"/>
+    </svg>
+    <b>2<em>True</em></b>
+    <span class="te">నమ్మకంతో మొదలయ్యే బంధం</span>
+    <span class="pct" id="pct">0%</span>
+  </div>
+</div>
+
 <main id="top">
-  <!-- HERO -->
-  <section class="hero">
-    <picture>
-      <source media="(max-width: 860px)" srcset="images/hero-phone.webp">
-      <img src="images/hero-wide.webp" alt="A Telugu bride and groom on either side of a wedding curtain, with Chilaka the 2True parrot on top" fetchpriority="high">
-    </picture>
-    <div class="wrap"><div class="copy">
-      <span class="tag h-in">Telugu Matrimony · AP &amp; Telangana</span>
-      <h1 class="h-in">Matrimony, <span>without the fake profiles.</span></h1>
-      <p class="sub h-in">Every profile on 2True is verified in person at a 2True branch. The person you see is the person you meet.</p>
-      <p class="te-note h-in">ఫోటో చూసి కాదు — నేరుగా కలిసి వెరిఫై చేసిన ప్రొఫైల్స్ మాత్రమే.</p>
-      <div class="ctas h-in">
-        <a class="btn btn-gold wa" href="https://wa.me/919502718181" target="_blank" rel="noopener">Message us on WhatsApp</a>
-        <a class="btn btn-ghost" href="#how">How it works</a>
-      </div>
-      <div class="trust h-in">
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Verified in person</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Real branches</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Made for Telugu families</span>
-      </div>
-    </div></div>
-  </section>
 
-  <div class="zari" aria-hidden="true"></div>
-
-  <!-- PROBLEM -->
-  <section id="problem">
-    <div class="wrap">
-      <div class="center">
-        <span class="tag reveal">The problem</span>
-        <h2 class="reveal">Heard stories like these?</h2>
-        <p class="lead reveal">On most matrimony apps, anyone can make a profile in two minutes. Nobody checks who is behind it.</p>
-      </div>
-      <div class="problem-grid">
-        <div class="quotes">
-          <div class="quote reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 16l-5-5-8 8"/></svg></span>
-            <div><p class="q-te">“ఫోటోలో ఒకలా ఉన్నారు, నేరుగా చూస్తే ఇంకోలా.”</p><p class="q-en">The photo didn't match the person.</p></div></div>
-          <div class="quote reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
-            <div><p class="q-te">“డబ్బులు అడిగారు, తర్వాత ఫోన్ ఎత్తలేదు.”</p><p class="q-en">They asked for money, then stopped answering.</p></div></div>
-          <div class="quote reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5h.01"/></svg></span>
-            <div><p class="q-te">“ఎవరికి కంప్లైంట్ చేయాలో కూడా తెలియదు.”</p><p class="q-en">There was no one to complain to.</p></div></div>
+  <!-- 1. HERO: the muhurtham -->
+  <section class="scene hero right" style="--len:220">
+    <div class="stage">
+      <div class="plate"><img src="images/muhurtham.webp" alt="The bride and groom see each other for the first time as talambralu rice falls and Chilaka the parrot flies above" fetchpriority="high" style="--pos:35% center;--pos-m:34% center" data-from="1.04" data-to="1.22" data-origin="38% 38%"></div>
+      <div class="shade"></div>
+      <canvas class="rice" id="rice" aria-hidden="true"></canvas>
+      <div class="beats">
+        <div class="beat" data-out="0.42">
+          <span class="tag h-in">Telugu Matrimony · AP &amp; Telangana</span>
+          <h1 class="big h-in">Matrimony, <em>without the fake profiles.</em></h1>
+          <p class="small h-in">Every profile on 2True is verified in person at a 2True branch.</p>
+          <p class="te-line h-in">ఫోటో చూసి కాదు — నేరుగా కలిసి వెరిఫై చేసిన ప్రొఫైల్స్ మాత్రమే.</p>
+          <div class="ctas h-in">
+            <a class="btn btn-haldi wa" href="https://wa.me/919502718181" target="_blank" rel="noopener">Message us on WhatsApp</a>
+            <a class="btn btn-line" href="#how">How it works</a>
+          </div>
+          <div class="trust h-in">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Verified in person</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Real branches</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Made for Telugu families</span>
+          </div>
         </div>
-        <div class="img-card reveal"><img src="images/problem.webp" alt="Chilaka the parrot finds a mask behind a profile photo" loading="lazy"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- HOW IT WORKS -->
-  <section id="how" class="dark">
-    <div class="wrap">
-      <span class="tag reveal">How it works</span>
-      <h2 class="reveal">Four simple steps to a verified profile.</h2>
-      <div class="steps" aria-label="Four steps">
-        <div class="step reveal"><h3>Create your profile</h3><span class="te">యాప్‌లో మీ ప్రొఫైల్ క్రియేట్ చేయండి</span></div>
-        <div class="step reveal"><h3>Visit a 2True branch</h3><span class="te">దగ్గరలోని 2True బ్రాంచ్‌కి రండి</span></div>
-        <div class="step reveal"><h3>Get verified in person</h3><span class="te">మా టీమ్ మిమ్మల్ని నేరుగా కలిసి వెరిఫై చేస్తుంది</span></div>
-        <div class="step reveal"><h3>Meet real matches</h3><span class="te">వెరిఫై అయిన ప్రొఫైల్స్ మాత్రమే మీకు కనిపిస్తాయి</span></div>
-      </div>
-      <p class="swipe">Swipe to see all 4 steps →</p>
-      <div class="how-visual">
-        <div class="img-card reveal"><img src="images/branch.webp" alt="A young man showing his ID at a 2True branch while Chilaka stamps his profile" loading="lazy"></div>
-        <div class="note reveal">
-          <div><p>No profile goes live until someone at a branch has met that person.</p><p class="te">బ్రాంచ్‌లో కలవకుండా ఏ ప్రొఫైల్ లైవ్ అవ్వదు.</p></div>
-          <img src="images/chilaka-badge.webp" alt="" loading="lazy">
+        <div class="beat" data-in="0.5">
+          <p class="big">The person you see <em>is the person you meet.</em></p>
+          <p class="te-line">ఫోటోలో చూసిన మనిషే, ఎదురుగా కలిసే మనిషి.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- MUHURTHAM (curtain opens sideways on scroll) -->
-  <section class="muhurtham" id="muhurtham">
-    <div class="mu-stage">
-      <img src="images/muhurtham.webp" alt="The bride and groom see each other as talambralu rice falls and Chilaka flies above" loading="lazy">
-      <div class="mu-copy">
-        <h2>No surprises when you finally meet.</h2>
-        <p class="te-note">పెళ్లిచూపుల్లో ఆశ్చర్యాలు కాదు, నమ్మకం ఉండాలి.</p>
-        <p>Because the person was verified before you ever saw their profile.</p>
-      </div>
-      <div class="tera" id="tera" aria-hidden="true">
-        <i class="half l"></i><i class="half r"></i>
-        <svg class="kolam" viewBox="0 0 200 200" fill="none" stroke="#D4A84B" stroke-width="1.6">
-          <circle cx="100" cy="100" r="92"/><circle cx="100" cy="100" r="84" stroke-dasharray="2 6"/>
-          <path d="M100 30c14 22 14 36 0 50-14-14-14-28 0-50ZM100 170c-14-22-14-36 0-50 14 14 14 28 0 50ZM30 100c22-14 36-14 50 0-14 14-28 14-50 0ZM170 100c-22 14-36 14-50 0 14-14 28-14 50 0Z"/>
-          <path d="M50 50c24 6 34 16 36 36-20-2-30-12-36-36ZM150 150c-24-6-34-16-36-36 20 2 30 12 36 36ZM150 50c-6 24-16 34-36 36 2-20 12-30 36-36ZM50 150c6-24 16-34 36-36-2 20-12 30-36 36Z"/>
-          <circle cx="100" cy="100" r="10" fill="#D4A84B"/>
-        </svg>
-        <span class="hint">Scroll down</span>
+  <div class="marquee" aria-hidden="true"><div class="track">
+    <span>Verified in person</span><i>✦</i><span class="te">నేరుగా కలిసి వెరిఫై</span><i>✦</i><span>Real branches</span><i>✦</i><span class="te">నిజమైన ప్రొఫైల్స్</span><i>✦</i><span>Made for Telugu families</span><i>✦</i><span class="te">అమ్మానాన్నలకీ నమ్మకం</span><i>✦</i>
+    <span>Verified in person</span><i>✦</i><span class="te">నేరుగా కలిసి వెరిఫై</span><i>✦</i><span>Real branches</span><i>✦</i><span class="te">నిజమైన ప్రొఫైల్స్</span><i>✦</i><span>Made for Telugu families</span><i>✦</i><span class="te">అమ్మానాన్నలకీ నమ్మకం</span><i>✦</i>
+  </div></div>
+
+  <!-- 2. THE PROBLEM -->
+  <section class="scene" id="problem" style="--len:320">
+    <div class="stage">
+      <div class="plate"><img src="images/problem.webp" alt="Chilaka the parrot finds a mask behind a profile photo" loading="lazy" style="--pos:center 40%;--pos-m:58% center" data-from="1" data-to="1.2" data-origin="42% 45%"></div>
+      <div class="shade"></div>
+      <span class="chap">01 · The problem</span>
+      <div class="beats">
+        <div class="beat" data-in="0.02" data-out="0.22"><p class="big">On most apps, <em>anyone can be anyone.</em></p></div>
+        <div class="beat" data-in="0.26" data-out="0.43"><p class="te-big">“ఫోటోలో ఒకలా ఉన్నారు, నేరుగా చూస్తే ఇంకోలా.”</p><p class="small">The photo didn't match the person.</p></div>
+        <div class="beat" data-in="0.47" data-out="0.64"><p class="te-big">“డబ్బులు అడిగారు, తర్వాత ఫోన్ ఎత్తలేదు.”</p><p class="small">They asked for money, then stopped answering.</p></div>
+        <div class="beat" data-in="0.68" data-out="0.84"><p class="te-big">“ఎవరికి కంప్లైంట్ చేయాలో కూడా తెలియదు.”</p><p class="small">There was no one to complain to.</p></div>
+        <div class="beat" data-in="0.88"><p class="big">Nobody checks <em>who is behind the photo.</em></p></div>
       </div>
     </div>
   </section>
 
-  <!-- WHY 2TRUE -->
-  <section id="why">
-    <div class="wrap benefits">
-      <div>
-        <span class="tag reveal">Why 2True</span>
-        <h2 class="reveal">Built for how Telugu families actually choose.</h2>
-        <p class="te-note reveal">అమ్మానాన్నలకి కూడా పూర్తి నమ్మకం.</p>
-        <div class="ben-list">
-          <div class="ben reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3Z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
-            <div><h3>Every profile is a real person</h3><p>Checked face to face at a branch, not just uploaded from a phone.</p></div></div>
-          <div class="ben reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></span>
-            <div><h3>A branch you can walk into</h3><p>A real office with real people, not just an app with a help email.</p></div></div>
-          <div class="ben reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.8 6 5"/></svg></span>
-            <div><h3>Made for families</h3><p>Parents can trust what they see, so the whole family can decide together.</p></div></div>
+  <!-- 3. HOW IT WORKS -->
+  <section class="scene how" id="how" style="--len:360">
+    <div class="stage">
+      <div class="plate"><img src="images/branch.webp" alt="A young man showing his ID at a 2True branch while Chilaka stamps his profile" loading="lazy" style="--pos:center 35%;--pos-m:16% center" data-from="1.25 5 0" data-to="1.12 -5 -2" data-origin="50% 40%"></div>
+      <div class="shade"></div>
+      <span class="chap">02 · How 2True works</span>
+      <div class="beats">
+        <div class="beat" data-in="0.03" data-out="0.24"><span class="stepno">01</span><p class="mid">Create your profile.</p><p class="te-line">యాప్‌లో మీ ప్రొఫైల్ క్రియేట్ చేయండి.</p></div>
+        <div class="beat" data-in="0.27" data-out="0.46"><span class="stepno">02</span><p class="mid">Visit a 2True branch.</p><p class="te-line">దగ్గరలోని 2True బ్రాంచ్‌కి రండి.</p></div>
+        <div class="beat" data-in="0.49" data-out="0.68"><span class="stepno">03</span><p class="mid">Get verified in person.</p><p class="te-line">మా టీమ్ మిమ్మల్ని నేరుగా కలిసి వెరిఫై చేస్తుంది.</p></div>
+        <div class="beat" data-in="0.71" data-out="0.86"><span class="stepno">04</span><p class="mid">Meet real matches.</p><p class="te-line">వెరిఫై అయిన ప్రొఫైల్స్ మాత్రమే మీకు కనిపిస్తాయి.</p></div>
+        <div class="beat" data-in="0.9"><p class="big">No profile goes live <em>until we have met that person.</em></p></div>
+      </div>
+      <div class="bar" aria-hidden="true"><span class="fill"></span></div>
+    </div>
+  </section>
+
+  <!-- 4. THE FIRST MEETING -->
+  <section class="scene" id="moment" style="--len:260">
+    <div class="stage">
+      <div class="plate"><picture>
+        <source media="(max-width: 860px)" srcset="images/hero-phone.webp">
+        <img src="images/hero-wide.webp" alt="A Telugu bride and groom on either side of a wedding curtain, with Chilaka the parrot on top" loading="lazy" style="--pos:right center;--pos-m:center top" data-from="1.7" data-to="1" data-origin="64% 45%" data-from-m="1.4" data-to-m="1" data-origin-m="50% 35%">
+      </picture></div>
+      <div class="shade"></div>
+      <span class="chap">03 · The first meeting</span>
+      <div class="beats">
+        <div class="beat" data-in="0.04" data-out="0.42"><p class="big">Some things should <em>stay a surprise.</em></p></div>
+        <div class="beat" data-in="0.5"><p class="big">Who they really are <em>shouldn't.</em></p><p class="te-line">పెళ్లిచూపుల్లో ఆశ్చర్యాలు కాదు, నమ్మకం ఉండాలి.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. FAMILIES -->
+  <section class="scene" id="families" style="--len:280">
+    <div class="stage">
+      <div class="plate"><img src="images/families.webp" alt="Two Telugu families meeting over coffee and sweets for pelli choopulu" loading="lazy" style="--pos:center 30%;--pos-m:50% center" data-from="1.22" data-to="1.04" data-origin="50% 35%"></div>
+      <div class="shade"></div>
+      <span class="chap">04 · Why 2True</span>
+      <div class="beats">
+        <div class="beat" data-in="0.03" data-out="0.4"><p class="big">Built for how Telugu families <em>actually choose.</em></p><p class="te-line">అమ్మానాన్నలకి కూడా పూర్తి నమ్మకం.</p></div>
+        <div class="beat" data-in="0.46">
+          <div class="ben"><b>01</b><div><h3>Every profile is a real person</h3><p>Checked face to face at a branch, not just uploaded from a phone.</p></div></div>
+          <div class="ben"><b>02</b><div><h3>A branch you can walk into</h3><p>A real office with real people, not just an app with a help email.</p></div></div>
+          <div class="ben"><b>03</b><div><h3>Made for families</h3><p>Parents can trust what they see, so the whole family decides together.</p></div></div>
         </div>
       </div>
-      <div class="img-card reveal"><img src="images/families.webp" alt="Two Telugu families meeting over coffee and sweets for pelli choopulu" loading="lazy"></div>
     </div>
   </section>
 
-  <!-- BRANCHES -->
-  <section id="branches" class="dark">
-    <div class="wrap branches-grid">
-      <div>
-        <span class="tag reveal">Branches</span>
-        <h2 class="reveal">Starting in Andhra Pradesh and Telangana.</h2>
-        <div class="stat reveal"><b>6</b><span>pilot branches<br>in phase one</span></div>
-        <p class="lead reveal">Every profile on the app is verified at one of these branches.</p>
-        <div class="chips reveal">
-          <span class="chip">Andhra Pradesh<span class="te">ఆంధ్రప్రదేశ్</span></span>
-          <span class="chip">Telangana<span class="te">తెలంగాణ</span></span>
-        </div>
+  <!-- 6. BRANCHES -->
+  <section class="scene" id="branches" style="--len:240">
+    <div class="stage">
+      <div class="plate"><img src="images/map.webp" alt="Map of Andhra Pradesh and Telangana with six gold pins" loading="lazy" style="--pos:center;--pos-m:80% center" data-from="1.3" data-to="1.02" data-origin="45% 50%" data-from-m="1.12" data-to-m="1"></div>
+      <div class="shade"></div>
+      <span class="chap">05 · Branches</span>
+      <div class="beats">
+        <div class="beat" data-in="0.05" data-out="0.55"><span class="count" data-count="6" data-at="0.08">6</span><p class="mid">pilot branches in phase one.</p>
+          <div class="chips"><span class="chip">Andhra Pradesh<span class="te">ఆంధ్రప్రదేశ్</span></span><span class="chip">Telangana<span class="te">తెలంగాణ</span></span></div></div>
+        <div class="beat" data-in="0.62"><p class="big">Every profile is verified <em>at one of them.</em></p></div>
       </div>
-      <div class="img-card reveal"><img src="images/map.webp" alt="Map of Andhra Pradesh and Telangana with six gold pins" loading="lazy"></div>
     </div>
   </section>
 
-  <!-- FOUNDER -->
-  <section class="founder">
-    <div class="wrap founder-card">
-      <span class="mono reveal">PA</span>
-      <div>
-        <blockquote class="reveal">“People think matrimony apps mean fake profiles and scams. That is why at 2True, every single profile is verified in person at a physical branch.”</blockquote>
-        <p class="who reveal"><b>Peddinti Ashok</b> · Founder, 2True</p>
-      </div>
+  <!-- 7. FOUNDER -->
+  <section class="scene founder" id="founder" style="--len:200">
+    <div class="stage">
+      <span class="chap">06 · From the founder</span>
+      <blockquote id="quote">“People think matrimony apps mean fake profiles and scams. That is why at 2True, every single profile is verified in person at a physical branch.”</blockquote>
+      <p class="who"><b>Peddinti Ashok</b> · Founder, 2True</p>
     </div>
   </section>
 
   <!-- FAQ -->
-  <section id="faq">
-    <div class="wrap">
-      <div class="center">
-        <span class="tag reveal">FAQ</span>
-        <h2 class="reveal">Questions families ask us</h2>
-      </div>
-      <div class="faq reveal">
+  <section class="faq" id="faq">
+    <div class="in">
+      <span class="chap">Questions families ask us</span>
+      <div style="margin-top:28px">
         <details><summary>Why do I have to visit a branch?</summary><p>That visit is what makes 2True different. Our team meets you in person and confirms you are who your profile says you are. Without it, a profile does not go live.</p></details>
         <details><summary>Where are the branches?</summary><p>2True is opening 6 pilot branches across Andhra Pradesh and Telangana in phase one. Message us on WhatsApp to find the one nearest to you.</p></details>
         <details><summary>Can my parents come with me?</summary><p>Message us on WhatsApp and our team will guide you and your family on the visit.</p></details>
@@ -426,71 +373,143 @@ footer .logo{color:var(--ivory);font-size:19px}
     </div>
   </section>
 
-  <!-- FINAL CTA -->
+  <!-- FINAL -->
   <section class="final">
-    <div class="wrap">
-      <div class="final-card reveal">
-        <div>
-          <h2>Start with someone real.</h2>
-          <p class="te-note">నిజమైన వ్యక్తితో మీ జీవితాన్ని మొదలుపెట్టండి.</p>
-          <div class="ctas">
-            <a class="btn btn-gold wa" href="https://wa.me/919502718181" target="_blank" rel="noopener">Message us on WhatsApp</a>
-            <span class="phone">+91 95027 18181</span>
-          </div>
-        </div>
-        <img src="images/chilaka-phone.webp" alt="Chilaka the 2True parrot holding a phone with a green tick" loading="lazy">
-      </div>
-    </div>
+    <img src="images/chilaka-phone.webp" alt="Chilaka the 2True parrot holding a phone with a green tick" loading="lazy">
+    <p class="big">Start with <em>someone real.</em></p>
+    <p class="te-line">నిజమైన వ్యక్తితో మీ జీవితాన్ని మొదలుపెట్టండి.</p>
+    <div class="ctas"><a class="btn btn-haldi wa" href="https://wa.me/919502718181" target="_blank" rel="noopener">Message us on WhatsApp</a></div>
+    <span class="phone">+91 95027 18181</span>
   </section>
 </main>
 
-<div class="mbar" id="mbar"><a class="btn btn-gold wa" href="https://wa.me/919502718181" target="_blank" rel="noopener">
-  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>
-  Message us on WhatsApp</a></div>
-
 <footer>
-  <div class="wrap">
-    <span class="logo"><span class="dot">2</span><span>2<b>True</b></span></span>
-    <span>Telugu Matrimony · Andhra Pradesh &amp; Telangana</span>
-    <span>Concept website by Nivas · Feastigo</span>
-  </div>
+  <span class="logo"><span class="dot">2</span><span>2<b>True</b></span></span>
+  <span>Telugu Matrimony · Andhra Pradesh &amp; Telangana</span>
+  <span>Concept website by Nivas · Feastigo</span>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
 const WHATSAPP = "919502718181"; // the one number every button uses
 document.querySelectorAll(".wa").forEach((a) => (a.href = "https://wa.me/" + WHATSAPP));
+const film = document.documentElement.classList.contains("film");
 
-gsap.registerPlugin(ScrollTrigger);
-const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-if (!reduce) {
-  gsap.from(".h-in", { y: 30, opacity: 0, duration: 1, ease: "power3.out", stagger: 0.08, delay: 0.15 });
-  gsap.utils.toArray(".reveal").forEach((el) =>
-    gsap.to(el, { opacity: 1, y: 0, duration: 0.9, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%" } }));
-  // the curtain splits and opens sideways as you scroll, revealing the muhurtham
-  gsap.timeline({ scrollTrigger: { trigger: "#muhurtham", start: "top top", end: "45% top", scrub: 0.5 } })
-    .to("#tera .hint", { opacity: 0, duration: 0.15 }, 0)
-    .to("#tera .kolam", { opacity: 0, scale: 0.85, duration: 0.3 }, 0)
-    .to("#tera .half.l", { xPercent: -101, ease: "power2.inOut", duration: 1 }, 0.1)
-    .to("#tera .half.r", { xPercent: 101, ease: "power2.inOut", duration: 1 }, 0.1)
-    .from(".mu-copy > *", { y: 30, opacity: 0, stagger: 0.1, duration: 0.5 }, 0.55);
-} else {
-  document.getElementById("tera").remove();
+// talambralu: gold rice and a few kumkum petals falling over the hero
+function rice(canvas) {
+  const ctx = canvas.getContext("2d");
+  const colors = ["#E0A53A", "#F0C463", "#C98E26", "#F0C463", "#F7EBD0", "#A3172C"];
+  let W, H, parts = [], rate = 0, last = 0, on = true;
+  const size = () => {
+    const d = Math.min(devicePixelRatio || 1, 2);
+    W = canvas.clientWidth; H = canvas.clientHeight;
+    canvas.width = W * d; canvas.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+  };
+  size(); addEventListener("resize", size);
+  const add = (burst) => parts.push({
+    x: burst ? W * (0.1 + Math.random() * 0.8) : Math.random() * W,
+    y: burst ? -10 - Math.random() * H * 0.6 : -10,
+    vx: (Math.random() - 0.5) * (burst ? 2 : 0.5), vy: 0.8 + Math.random() * 1.8,
+    r: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.2,
+    s: 2 + Math.random() * 2.4, c: colors[(Math.random() * colors.length) | 0],
+  });
+  const tick = (t) => {
+    requestAnimationFrame(tick);
+    if (!on) return;
+    ctx.clearRect(0, 0, W, H);
+    if (rate && t - last > rate) { add(false); last = t; }
+    parts = parts.filter((p) => p.y < H + 20);
+    for (const p of parts) {
+      p.vy = Math.min(p.vy + 0.035, 3); p.x += p.vx + Math.sin(p.y / 45 + p.r) * 0.35; p.y += p.vy; p.r += p.vr;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c;
+      ctx.beginPath(); ctx.ellipse(0, 0, p.s, p.s * 0.42, 0, 0, 6.283); ctx.fill(); ctx.restore();
+    }
+  };
+  requestAnimationFrame(tick);
+  new IntersectionObserver(([e]) => (on = e.isIntersecting)).observe(canvas);
+  return { burst: (n) => { for (let i = 0; i < n; i++) add(true); }, drizzle: (ms) => (rate = ms) };
 }
 
-const nav = document.getElementById("nav");
-const mbar = document.getElementById("mbar");
-const heroEnd = () => document.querySelector(".hero").offsetHeight - 80;
-const finalCard = document.querySelector(".final-card");
-const muhurtham = document.getElementById("muhurtham");
-addEventListener("scroll", () => {
-  nav.classList.toggle("solid", scrollY > 40);
-  // the phone button shows after the hero, and hides where the page already has one
-  const inView = (el) => { const r = el.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; };
-  mbar.classList.toggle("show", scrollY > heroEnd() && !inView(finalCard) && !inView(muhurtham));
-}, { passive: true });
+if (film) {
+  gsap.registerPlugin(ScrollTrigger);
+  const phone = innerWidth < 860;
+
+  // smooth scrolling on laptops; phones keep their own native scroll
+  const lenis = new Lenis({ lerp: 0.09 });
+  lenis.on("scroll", ScrollTrigger.update);
+  gsap.ticker.add((t) => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+  lenis.stop();
+  document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener("click", (e) => {
+    const el = document.querySelector(a.getAttribute("href"));
+    if (el) { e.preventDefault(); lenis.scrollTo(el); }
+  }));
+
+  gsap.to("#progress", { scaleX: 1, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: true } });
+
+  // every scene: the camera moves through its picture and the lines come and go as you scroll
+  const blur = phone ? "blur(0px)" : "blur(10px)";
+  document.querySelectorAll(".scene").forEach((sc) => {
+    const tl = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: sc, start: "top top", end: "bottom bottom", scrub: 0.7 } });
+    tl.set({}, {}, 1);
+    const img = sc.querySelector(".plate img");
+    if (img) {
+      const d = img.dataset, pick = (k) => (phone && d[k + "M"]) || d[k];
+      const [s0, x0 = 0, y0 = 0] = pick("from").split(" ").map(Number);
+      const [s1, x1 = 0, y1 = 0] = pick("to").split(" ").map(Number);
+      gsap.set(img, { transformOrigin: pick("origin") || "50% 50%" });
+      tl.fromTo(img, { scale: s0, xPercent: x0, yPercent: y0 }, { scale: s1, xPercent: x1, yPercent: y1, duration: 1 }, 0);
+    }
+    sc.querySelectorAll(".beat").forEach((b) => {
+      if (b.dataset.in) tl.fromTo(b, { autoAlpha: 0, y: 50, filter: blur }, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 0.07, ease: "power2.out" }, +b.dataset.in);
+      if (b.dataset.out) tl.to(b, { autoAlpha: 0, y: -40, filter: blur, duration: 0.07, ease: "power2.in" }, +b.dataset.out);
+    });
+    sc.querySelectorAll("[data-count]").forEach((el) => {
+      const o = { v: 0 };
+      tl.fromTo(o, { v: 0 }, { v: +el.dataset.count, duration: 0.2, ease: "power2.out", onUpdate: () => (el.textContent = Math.round(o.v)) }, +el.dataset.at);
+    });
+    const fill = sc.querySelector(".bar .fill");
+    if (fill) tl.fromTo(fill, { scaleX: 0 }, { scaleX: 1, duration: 0.88 }, 0.02);
+  });
+
+  // the founder's words light up one by one
+  const q = document.getElementById("quote");
+  q.innerHTML = q.textContent.trim().split(/\s+/).map((w) => `<span>${w}</span>`).join(" ");
+  gsap.to(q.children, { opacity: 1, stagger: 0.1, ease: "none", scrollTrigger: { trigger: "#founder", start: "top 30%", end: "bottom bottom", scrub: 0.5 } });
+
+  // opening: the curtain counts up while the first pictures load, then splits open on the muhurtham
+  const R = rice(document.getElementById("rice"));
+  const need = ["images/muhurtham.webp", "images/problem.webp", phone ? "images/hero-phone.webp" : "images/hero-wide.webp"];
+  let done = 0;
+  const shown = { v: 0 };
+  const pct = document.getElementById("pct");
+  const load = Promise.all([
+    document.fonts.ready.then(() => done++),
+    ...need.map((src) => new Promise((ok) => { const i = new Image(); i.onload = i.onerror = () => { done++; ok(); }; i.src = src; })),
+  ]);
+  const count = () => {
+    shown.v += ((done / (need.length + 1)) * 100 - shown.v) * 0.12;
+    pct.textContent = Math.round(shown.v) + "%";
+  };
+  gsap.ticker.add(count);
+  gsap.from("#tera .mark > *", { y: 20, opacity: 0, stagger: 0.1, duration: 0.7, ease: "power3.out" });
+  const intro = gsap.timeline({ paused: true })
+    .to("#tera .mark", { opacity: 0, scale: 0.94, duration: 0.45, ease: "power2.in" })
+    .add(() => { R.burst(phone ? 90 : 170); R.drizzle(phone ? 300 : 160); }, "-=0.1")
+    .to("#tera .half.l", { xPercent: -101, duration: 1.6, ease: "power3.inOut" }, "<")
+    .to("#tera .half.r", { xPercent: 101, duration: 1.6, ease: "power3.inOut" }, "<")
+    .from(".hero .plate", { scale: 1.15, duration: 2.6, ease: "power2.out" }, "<")
+    .from(".h-in", { y: 30, opacity: 0, duration: 0.9, ease: "power3.out", stagger: 0.08 }, "-=1.2")
+    .add(() => { document.getElementById("tera").remove(); lenis.start(); });
+  const minShow = new Promise((ok) => setTimeout(ok, 1300));
+  const giveUp = new Promise((ok) => setTimeout(ok, 4500));
+  Promise.race([Promise.all([load, minShow]), giveUp]).then(() => {
+    gsap.ticker.remove(count);
+    gsap.to(shown, { v: 100, duration: 0.3, onUpdate: () => (pct.textContent = Math.round(shown.v) + "%"), onComplete: () => intro.play() });
+  });
+}
 </script>
 </body>
 </html>
