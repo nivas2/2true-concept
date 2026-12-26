@@ -189,6 +189,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 footer .logo{color:var(--ivory);font-size:19px}
 
 .reveal{opacity:0;transform:translateY(28px)}
+.swipe{display:none;font-size:13px;font-weight:600;color:#D9C8BB;margin-top:14px}
+.mbar{display:none;position:fixed;left:16px;right:16px;bottom:14px;z-index:45;transform:translateY(140%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.mbar.show{transform:none}
+.mbar .btn{width:100%;box-shadow:0 14px 30px -10px rgba(0,0,0,.5)}
 
 @media (max-width:980px){
   .steps{grid-template-columns:1fr 1fr}
@@ -217,6 +221,20 @@ footer .logo{color:var(--ivory);font-size:19px}
   .final-card{grid-template-columns:1fr;padding:40px 26px;text-align:left}
   .final-card img{max-width:170px;order:-1;justify-self:start}
   .final-card .ctas .btn{width:100%}
+  /* phone hero: picture on top at full width, words in its empty lower part */
+  .hero{display:block;min-height:0}
+  .hero::after{display:none}
+  .hero picture{position:relative;display:block;height:auto}
+  .hero picture img{position:relative;inset:auto;width:100%;height:auto}
+  .hero .wrap{padding:0 0 40px;margin-top:-46vw}
+  /* steps swipe sideways, like the four-across row on a laptop */
+  .steps{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:40px -20px 0;padding:0 20px 6px;scrollbar-width:none}
+  .steps::-webkit-scrollbar{display:none}
+  .step{flex:0 0 76%;scroll-snap-align:start}
+  .swipe{display:block}
+  .mu-stage>img{object-position:42% center}
+  footer{padding-bottom:96px}
+  .mbar{display:flex}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -297,12 +315,13 @@ footer .logo{color:var(--ivory);font-size:19px}
     <div class="wrap">
       <span class="tag reveal">How it works</span>
       <h2 class="reveal">Four simple steps to a verified profile.</h2>
-      <div class="steps">
+      <div class="steps" aria-label="Four steps">
         <div class="step reveal"><h3>Create your profile</h3><span class="te">యాప్‌లో మీ ప్రొఫైల్ క్రియేట్ చేయండి</span></div>
         <div class="step reveal"><h3>Visit a 2True branch</h3><span class="te">దగ్గరలోని 2True బ్రాంచ్‌కి రండి</span></div>
         <div class="step reveal"><h3>Get verified in person</h3><span class="te">మా టీమ్ మిమ్మల్ని నేరుగా కలిసి వెరిఫై చేస్తుంది</span></div>
         <div class="step reveal"><h3>Meet real matches</h3><span class="te">వెరిఫై అయిన ప్రొఫైల్స్ మాత్రమే మీకు కనిపిస్తాయి</span></div>
       </div>
+      <p class="swipe">Swipe to see all 4 steps →</p>
       <div class="how-visual">
         <div class="img-card reveal"><img src="images/branch.webp" alt="A young man showing his ID at a 2True branch while Chilaka stamps his profile" loading="lazy"></div>
         <div class="note reveal">
@@ -415,6 +434,10 @@ footer .logo{color:var(--ivory);font-size:19px}
   </section>
 </main>
 
+<div class="mbar" id="mbar"><a class="btn btn-gold wa" href="https://wa.me/919502718181" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>
+  Message us on WhatsApp</a></div>
+
 <footer>
   <div class="wrap">
     <span class="logo"><span class="dot">2</span><span>2<b>True</b></span></span>
@@ -446,7 +469,15 @@ if (!reduce) {
 }
 
 const nav = document.getElementById("nav");
-addEventListener("scroll", () => nav.classList.toggle("solid", scrollY > 40), { passive: true });
+const mbar = document.getElementById("mbar");
+const heroEnd = () => document.querySelector(".hero").offsetHeight - 80;
+const finalCard = document.querySelector(".final-card");
+addEventListener("scroll", () => {
+  nav.classList.toggle("solid", scrollY > 40);
+  // the phone button shows after the hero, and hides where the page already has one
+  const r = finalCard.getBoundingClientRect();
+  mbar.classList.toggle("show", scrollY > heroEnd() && !(r.top < innerHeight && r.bottom > 0));
+}, { passive: true });
 </script>
 </body>
 </html>
