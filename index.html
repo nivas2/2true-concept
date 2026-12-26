@@ -129,11 +129,15 @@ section{padding:120px 0}
 .mu-copy{position:absolute;z-index:2;right:max(20px,calc((100vw - 1180px)/2));top:50%;transform:translateY(-50%);max-width:430px}
 .mu-copy h2{font-size:clamp(32px,3.4vw,46px)}
 .mu-copy p{color:#E4D4C7;margin-top:16px;font-size:18px}
-.tera{position:absolute;inset:0;z-index:3;display:grid;place-items:center;background:
-  linear-gradient(90deg,rgba(0,0,0,.22),transparent 9%,transparent 91%,rgba(0,0,0,.22)),
-  repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 3px,transparent 3px 48px),var(--maroon)}
-.tera::before,.tera::after{content:"";position:absolute;left:0;right:0;height:30px;background:repeating-linear-gradient(90deg,transparent 0 13px,var(--gold) 13px 17px,transparent 17px 30px),linear-gradient(var(--gold),var(--gold)) top/100% 3px no-repeat,linear-gradient(var(--gold),var(--gold)) bottom/100% 3px no-repeat}
-.tera::before{top:0}.tera::after{bottom:0}
+.tera{position:absolute;inset:0;z-index:3;display:grid;place-items:center;pointer-events:none}
+.tera .half{position:absolute;top:0;bottom:0;width:50.5%;background:
+  linear-gradient(90deg,rgba(0,0,0,.25),transparent 14%,transparent 86%,rgba(0,0,0,.25)),
+  repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 3px,transparent 3px 40px),var(--maroon)}
+.tera .half.l{left:0;box-shadow:inset -2px 0 0 var(--gold)}
+.tera .half.r{right:0;box-shadow:inset 2px 0 0 var(--gold)}
+.tera .kolam,.tera .hint{z-index:1}
+.tera .half::before,.tera .half::after{content:"";position:absolute;left:0;right:0;height:30px;background:repeating-linear-gradient(90deg,transparent 0 13px,var(--gold) 13px 17px,transparent 17px 30px),linear-gradient(var(--gold),var(--gold)) top/100% 3px no-repeat,linear-gradient(var(--gold),var(--gold)) bottom/100% 3px no-repeat}
+.tera .half::before{top:0}.tera .half::after{bottom:0}
 .tera .kolam{width:min(300px,56vw);opacity:.8}
 .tera .hint{position:absolute;bottom:64px;left:0;right:0;text-align:center;font-size:13px;font-weight:700;color:var(--gold-hi);letter-spacing:.06em}
 
@@ -337,7 +341,7 @@ footer .logo{color:var(--ivory);font-size:19px}
     </div>
   </section>
 
-  <!-- MUHURTHAM (curtain drops on scroll) -->
+  <!-- MUHURTHAM (curtain opens sideways on scroll) -->
   <section class="muhurtham" id="muhurtham">
     <div class="mu-stage">
       <img src="images/muhurtham.webp" alt="The bride and groom see each other as talambralu rice falls and Chilaka flies above" loading="lazy">
@@ -347,6 +351,7 @@ footer .logo{color:var(--ivory);font-size:19px}
         <p>Because the person was verified before you ever saw their profile.</p>
       </div>
       <div class="tera" id="tera" aria-hidden="true">
+        <i class="half l"></i><i class="half r"></i>
         <svg class="kolam" viewBox="0 0 200 200" fill="none" stroke="#D4A84B" stroke-width="1.6">
           <circle cx="100" cy="100" r="92"/><circle cx="100" cy="100" r="84" stroke-dasharray="2 6"/>
           <path d="M100 30c14 22 14 36 0 50-14-14-14-28 0-50ZM100 170c-14-22-14-36 0-50 14 14 14 28 0 50ZM30 100c22-14 36-14 50 0-14 14-28 14-50 0ZM170 100c-22 14-36 14-50 0 14-14 28-14 50 0Z"/>
@@ -464,10 +469,12 @@ if (!reduce) {
   gsap.from(".h-in", { y: 30, opacity: 0, duration: 1, ease: "power3.out", stagger: 0.08, delay: 0.15 });
   gsap.utils.toArray(".reveal").forEach((el) =>
     gsap.to(el, { opacity: 1, y: 0, duration: 0.9, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%" } }));
-  // the curtain is lowered as you scroll, revealing the muhurtham
+  // the curtain splits and opens sideways as you scroll, revealing the muhurtham
   gsap.timeline({ scrollTrigger: { trigger: "#muhurtham", start: "top top", end: "45% top", scrub: 0.5 } })
     .to("#tera .hint", { opacity: 0, duration: 0.15 }, 0)
-    .to("#tera", { yPercent: 102, ease: "power1.in", duration: 1 }, 0)
+    .to("#tera .kolam", { opacity: 0, scale: 0.85, duration: 0.3 }, 0)
+    .to("#tera .half.l", { xPercent: -101, ease: "power2.inOut", duration: 1 }, 0.1)
+    .to("#tera .half.r", { xPercent: 101, ease: "power2.inOut", duration: 1 }, 0.1)
     .from(".mu-copy > *", { y: 30, opacity: 0, stagger: 0.1, duration: 0.5 }, 0.55);
 } else {
   document.getElementById("tera").remove();
