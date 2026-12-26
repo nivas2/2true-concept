@@ -178,7 +178,8 @@ section{padding:120px 0}
 .final-card::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 90% 50%,rgba(235,197,111,.18),transparent 70%)}
 .final-card>*{position:relative}
 .final-card h2{font-size:clamp(34px,4vw,54px);margin-top:0}
-.final-card .te-note{font-size:19px}
+.final-card .te-note{font-size:19px;color:var(--gold-hi)}
+.mu-copy .te-note{color:var(--gold-hi)}
 .final-card .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px;align-items:center}
 .final-card .phone{font-weight:600;color:#E4D4C7;font-size:15px}
 .final-card img{width:100%;max-width:300px;justify-self:center;filter:drop-shadow(0 24px 30px rgba(0,0,0,.4));animation:bob 5s ease-in-out infinite}
@@ -232,7 +233,11 @@ footer .logo{color:var(--ivory);font-size:19px}
   .steps::-webkit-scrollbar{display:none}
   .step{flex:0 0 76%;scroll-snap-align:start}
   .swipe{display:block}
-  .mu-stage>img{object-position:42% center}
+  /* phone muhurtham: square crop that keeps both faces, words underneath */
+  .mu-stage{display:flex;flex-direction:column;justify-content:center;padding-top:60px}
+  .mu-stage>img{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:6/5;object-fit:cover;object-position:30% 30%;box-shadow:0 3px 0 var(--gold)}
+  .mu-stage::after{display:none}
+  .mu-copy{position:relative;top:auto;bottom:auto;left:auto;right:auto;transform:none;padding:28px 20px 0;max-width:none}
   footer{padding-bottom:96px}
   .mbar{display:flex}
 }
@@ -472,11 +477,12 @@ const nav = document.getElementById("nav");
 const mbar = document.getElementById("mbar");
 const heroEnd = () => document.querySelector(".hero").offsetHeight - 80;
 const finalCard = document.querySelector(".final-card");
+const muhurtham = document.getElementById("muhurtham");
 addEventListener("scroll", () => {
   nav.classList.toggle("solid", scrollY > 40);
   // the phone button shows after the hero, and hides where the page already has one
-  const r = finalCard.getBoundingClientRect();
-  mbar.classList.toggle("show", scrollY > heroEnd() && !(r.top < innerHeight && r.bottom > 0));
+  const inView = (el) => { const r = el.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; };
+  mbar.classList.toggle("show", scrollY > heroEnd() && !inView(finalCard) && !inView(muhurtham));
 }, { passive: true });
 </script>
 </body>
