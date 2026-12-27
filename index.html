@@ -182,10 +182,15 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding:
   .nav .btn-sm span{display:none}
   .stage{padding:96px 20px 7svh}
   .stage .chap{top:78px;left:20px}
-  .plate img{object-position:var(--pos-m,var(--pos,center))}
+  /* phone: the whole picture in a band at the top; the camera pans across it as you scroll */
+  .plate{bottom:auto;height:var(--band,54svh)}
+  .plate img{width:auto;height:100%;max-width:none;min-width:100%;object-fit:cover}
   .shade,.right .shade{background:
-    linear-gradient(0deg,var(--bg) 0%,rgba(17,11,9,.9) 32%,rgba(17,11,9,.35) 55%,rgba(17,11,9,0) 72%),
-    linear-gradient(180deg,rgba(17,11,9,.55) 0%,rgba(17,11,9,0) 20%)}
+    linear-gradient(0deg,var(--bg) 0%,var(--bg) calc(100% - var(--band,54svh) + 2svh),rgba(17,11,9,0) calc(100% - var(--band,54svh) + 22svh)),
+    linear-gradient(180deg,rgba(17,11,9,.6) 0%,rgba(17,11,9,0) 16%)}
+  .hero{--band:50svh}
+  .stage{justify-content:flex-start;padding-top:calc(var(--band,54svh) + 14px)}
+  .beat{align-self:start}
   .right .beats{margin-left:0;max-width:none}
   .hero h1{font-size:clamp(36px,10vw,48px)}
   .hero .small{font-size:15px}
@@ -240,7 +245,7 @@ html:not(.film) .beat+.beat{margin-top:40px}
   <!-- 1. HERO: the muhurtham -->
   <section class="scene hero right" style="--len:220">
     <div class="stage">
-      <div class="plate"><img src="images/muhurtham.webp" alt="The bride and groom see each other for the first time as talambralu rice falls and Chilaka the parrot flies above" fetchpriority="high" style="--pos:35% center;--pos-m:34% center" data-from="1.04" data-to="1.22" data-origin="38% 38%"></div>
+      <div class="plate"><img src="images/muhurtham.webp" width="1672" height="941" data-pan-m="0.05 0.42" alt="The bride and groom see each other for the first time as talambralu rice falls and Chilaka the parrot flies above" fetchpriority="high" style="--pos:35% center;--pos-m:34% center" data-from="1.04" data-to="1.22" data-origin="38% 38%"></div>
       <div class="shade"></div>
       <canvas class="rice" id="rice" aria-hidden="true"></canvas>
       <div class="beats">
@@ -275,7 +280,7 @@ html:not(.film) .beat+.beat{margin-top:40px}
   <!-- 2. THE PROBLEM -->
   <section class="scene" id="problem" style="--len:320">
     <div class="stage">
-      <div class="plate"><img src="images/problem.webp" alt="Chilaka the parrot finds a mask behind a profile photo" loading="lazy" style="--pos:center 40%;--pos-m:58% center" data-from="1" data-to="1.2" data-origin="42% 45%"></div>
+      <div class="plate"><img src="images/problem.webp" width="1254" height="1254" data-pan-m="0 1" alt="Chilaka the parrot finds a mask behind a profile photo" loading="lazy" style="--pos:center 40%;--pos-m:58% center" data-from="1" data-to="1.2" data-origin="42% 45%"></div>
       <div class="shade"></div>
       <span class="chap">01 · The problem</span>
       <div class="beats">
@@ -291,7 +296,7 @@ html:not(.film) .beat+.beat{margin-top:40px}
   <!-- 3. HOW IT WORKS -->
   <section class="scene how" id="how" style="--len:360">
     <div class="stage">
-      <div class="plate"><img src="images/branch.webp" alt="A young man showing his ID at a 2True branch while Chilaka stamps his profile" loading="lazy" style="--pos:center 35%;--pos-m:16% center" data-from="1.25 5 0" data-to="1.12 -5 -2" data-origin="50% 40%"></div>
+      <div class="plate"><img src="images/branch.webp" width="1448" height="1086" data-pan-m="0 1" alt="A young man showing his ID at a 2True branch while Chilaka stamps his profile" loading="lazy" style="--pos:center 35%;--pos-m:16% center" data-from="1.25 5 0" data-to="1.12 -5 -2" data-origin="50% 40%"></div>
       <div class="shade"></div>
       <span class="chap">02 · How 2True works</span>
       <div class="beats">
@@ -308,10 +313,8 @@ html:not(.film) .beat+.beat{margin-top:40px}
   <!-- 4. THE FIRST MEETING -->
   <section class="scene" id="moment" style="--len:260">
     <div class="stage">
-      <div class="plate"><picture>
-        <source media="(max-width: 860px)" srcset="images/hero-phone.webp">
-        <img src="images/hero-wide.webp" alt="A Telugu bride and groom on either side of a wedding curtain, with Chilaka the parrot on top" loading="lazy" style="--pos:right center;--pos-m:center top" data-from="1.7" data-to="1" data-origin="64% 45%" data-from-m="1.4" data-to-m="1" data-origin-m="50% 35%">
-      </picture></div>
+      <div class="plate"><img src="images/hero-wide.webp" width="1672" height="941" alt="A Telugu bride and groom on either side of a wedding curtain, with Chilaka the parrot on top" loading="lazy" style="--pos:right center;--pos-m:center top" data-from="1.7" data-to="1" data-origin="64% 45%" data-pan-m="0.25 1">
+      </div>
       <div class="shade"></div>
       <span class="chap">03 · The first meeting</span>
       <div class="beats">
@@ -324,7 +327,7 @@ html:not(.film) .beat+.beat{margin-top:40px}
   <!-- 5. FAMILIES -->
   <section class="scene" id="families" style="--len:280">
     <div class="stage">
-      <div class="plate"><img src="images/families.webp" alt="Two Telugu families meeting over coffee and sweets for pelli choopulu" loading="lazy" style="--pos:center 30%;--pos-m:50% center" data-from="1.22" data-to="1.04" data-origin="50% 35%"></div>
+      <div class="plate"><img src="images/families.webp" width="1672" height="941" data-pan-m="0 1" alt="Two Telugu families meeting over coffee and sweets for pelli choopulu" loading="lazy" style="--pos:center 30%;--pos-m:50% center" data-from="1.22" data-to="1.04" data-origin="50% 35%"></div>
       <div class="shade"></div>
       <span class="chap">04 · Why 2True</span>
       <div class="beats">
@@ -341,7 +344,7 @@ html:not(.film) .beat+.beat{margin-top:40px}
   <!-- 6. BRANCHES -->
   <section class="scene" id="branches" style="--len:240">
     <div class="stage">
-      <div class="plate"><img src="images/map.webp" alt="Map of Andhra Pradesh and Telangana with six gold pins" loading="lazy" style="--pos:center;--pos-m:80% center" data-from="1.3" data-to="1.02" data-origin="45% 50%" data-from-m="1.12" data-to-m="1"></div>
+      <div class="plate"><img src="images/map.webp" width="1536" height="1024" data-pan-m="0.1 1" alt="Map of Andhra Pradesh and Telangana with six gold pins" loading="lazy" style="--pos:center;--pos-m:80% center" data-from="1.3" data-to="1.02" data-origin="45% 50%" data-from-m="1.12" data-to-m="1"></div>
       <div class="shade"></div>
       <span class="chap">05 · Branches</span>
       <div class="beats">
@@ -452,15 +455,23 @@ if (film) {
   // every scene: the camera moves through its picture and the lines come and go as you scroll
   const blur = phone ? "blur(0px)" : "blur(10px)";
   document.querySelectorAll(".scene").forEach((sc) => {
-    const tl = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: sc, start: "top top", end: "bottom bottom", scrub: 0.7 } });
+    const tl = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: sc, start: "top top", end: "bottom bottom", scrub: 0.7, invalidateOnRefresh: true } });
     tl.set({}, {}, 1);
     const img = sc.querySelector(".plate img");
     if (img) {
       const d = img.dataset, pick = (k) => (phone && d[k + "M"]) || d[k];
       const [s0, x0 = 0, y0 = 0] = pick("from").split(" ").map(Number);
       const [s1, x1 = 0, y1 = 0] = pick("to").split(" ").map(Number);
-      gsap.set(img, { transformOrigin: pick("origin") || "50% 50%" });
-      tl.fromTo(img, { scale: s0, xPercent: x0, yPercent: y0 }, { scale: s1, xPercent: x1, yPercent: y1, duration: 1 }, 0);
+      if (phone) {
+        // pan from one side of the picture to the other, with a slight settle
+        const [p0, p1] = (d.panM || "0 1").split(" ").map(Number);
+        const range = () => Math.max(0, img.offsetWidth - img.parentElement.offsetWidth);
+        tl.fromTo(img, { x: () => -p0 * range(), scale: 1.06 }, { x: () => -p1 * range(), scale: 1, duration: 1 }, 0);
+        img.addEventListener("load", () => ScrollTrigger.refresh(), { once: true });
+      } else {
+        gsap.set(img, { transformOrigin: pick("origin") || "50% 50%" });
+        tl.fromTo(img, { scale: s0, xPercent: x0, yPercent: y0 }, { scale: s1, xPercent: x1, yPercent: y1, duration: 1 }, 0);
+      }
     }
     sc.querySelectorAll(".beat").forEach((b) => {
       if (b.dataset.in) tl.fromTo(b, { autoAlpha: 0, y: 50, filter: blur }, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 0.07, ease: "power2.out" }, +b.dataset.in);
