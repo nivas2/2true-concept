@@ -444,6 +444,8 @@ html:not(.film) .beat+.beat{margin-top:40px}
 <script>
 const WHATSAPP = "919502718181"; // the one number every button uses
 document.querySelectorAll(".wa").forEach((a) => (a.href = "https://wa.me/" + WHATSAPP));
+// if the animation library failed to load, drop the film and show the plain page instead of a closed curtain
+if (!window.gsap || !window.ScrollTrigger) document.documentElement.classList.remove("film");
 const film = document.documentElement.classList.contains("film");
 
 // talambralu: gold rice and a few kumkum petals falling over the hero
@@ -486,15 +488,18 @@ if (film) {
   const phone = innerWidth < 860;
 
   // smooth scrolling on laptops; phones keep their own native scroll
-  const lenis = new Lenis({ lerp: 0.09 });
-  lenis.on("scroll", ScrollTrigger.update);
-  gsap.ticker.add((t) => lenis.raf(t * 1000));
-  gsap.ticker.lagSmoothing(0);
+  // (optional: if it did not load, normal scrolling still works)
+  const lenis = window.Lenis ? new Lenis({ lerp: 0.09 }) : { start() {}, stop() {} };
+  if (window.Lenis) {
+    lenis.on("scroll", ScrollTrigger.update);
+    gsap.ticker.add((t) => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener("click", (e) => {
+      const el = document.querySelector(a.getAttribute("href"));
+      if (el) { e.preventDefault(); lenis.scrollTo(el); }
+    }));
+  }
   lenis.stop();
-  document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener("click", (e) => {
-    const el = document.querySelector(a.getAttribute("href"));
-    if (el) { e.preventDefault(); lenis.scrollTo(el); }
-  }));
 
   gsap.to("#progress", { scaleX: 1, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: true } });
 
