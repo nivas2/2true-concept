@@ -21,6 +21,11 @@
 <script>
   // the film only runs with motion allowed; without it every scene simply stacks
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("film");
+  // every visit, refresh included, starts at the top so the curtain opens on the opening scene
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  addEventListener("load", () => scrollTo(0, 0));
+  addEventListener("pageshow", () => scrollTo(0, 0));
 </script>
 <style>
 :root{
@@ -485,6 +490,8 @@ function rice(canvas) {
 
 if (film) {
   gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.clearScrollMemory("manual");
+  scrollTo(0, 0);
   const phone = innerWidth < 860;
 
   // smooth scrolling on laptops; phones keep their own native scroll
