@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>2True — Telugu Matrimony with in-person verified profiles</title>
-<meta name="description" content="2True is a Telugu matrimony app where every profile is verified in person at a 2True branch in Andhra Pradesh and Telangana.">
+<title>2True Telugu Matrimony — Be True. Find True.</title>
+<meta name="description" content="2True Telugu Matrimony: every bride and groom is verified in person at one of 25 branches across Andhra Pradesh and Telangana before their profile goes live.">
 <meta name="theme-color" content="#110B09">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23E0A53A'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='800' font-size='19' text-anchor='middle' fill='%23110B09'%3E2%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website">
-<meta property="og:title" content="2True — Matrimony, without the fake profiles">
-<meta property="og:description" content="Every profile verified in person at a 2True branch. Concept website.">
+<meta property="og:title" content="2True Telugu Matrimony — Be True. Find True.">
+<meta property="og:description" content="Every bride and groom verified in person at a 2True branch. 25 branches in AP and Telangana. 100 days free at launch. Concept website.">
 <meta property="og:image" content="https://nivas2.github.io/2true-concept/images/og.jpg">
 <meta property="og:url" content="https://nivas2.github.io/2true-concept/">
 <meta name="twitter:card" content="summary_large_image">
@@ -178,6 +178,30 @@ html:not(.film) .bar{display:none}
 .bcard h3{font-size:clamp(22px,2vw,28px);font-weight:800;letter-spacing:-.02em}
 .bcard p{color:var(--mut);font-size:15px}
 .bcard a{color:var(--haldi);font-weight:700;margin-top:6px}
+.mapcard{margin:36px 0 0;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#F3F4F2}
+.mapcard img{width:100%;height:auto}
+.mapcard figcaption{background:var(--bg);color:var(--mut);font-size:13px;padding:12px 4px 0}
+/* team */
+.team{padding:130px var(--gut);border-top:1px solid var(--line)}
+.team .in,.join .in{max-width:1100px;margin-inline:auto}
+.team .big{margin-top:22px}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:44px}
+.tiles article{border:1px solid var(--line);border-radius:20px;padding:24px 26px;background:rgba(242,235,224,.03)}
+.tiles article.wide{grid-column:1/-1}
+.tiles b{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--haldi)}
+.tiles h3{font-size:clamp(21px,1.8vw,26px);font-weight:800;letter-spacing:-.02em;margin-top:10px}
+.tiles p{color:var(--mut);font-size:15px;margin-top:6px}
+/* register + log in */
+.join{padding:110px var(--gut);border-top:1px solid var(--line)}
+.join .in{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}
+.join article{border:1px solid var(--line);border-radius:24px;padding:34px;background:rgba(242,235,224,.03)}
+.join .mid{margin-top:18px;font-size:clamp(28px,3vw,44px)}
+.join .mid em{font-style:normal;color:var(--haldi)}
+.join ol{list-style:none;counter-reset:j;margin-top:22px;display:grid;gap:16px}
+.join li{counter-increment:j;display:grid;grid-template-columns:34px 1fr;gap:10px;color:var(--mut);font-size:16px}
+.join li::before{content:counter(j);width:28px;height:28px;border-radius:50%;background:var(--haldi);color:var(--bg);font-weight:800;font-size:14px;display:grid;place-items:center}
+.join li b{color:var(--ivory)}
+.join .note{margin-top:16px;color:var(--haldi);font-weight:700;font-size:14px}
 /* launch offer */
 .offer{padding:130px var(--gut);text-align:center;border-top:1px solid var(--line);background:radial-gradient(50% 60% at 50% 45%,rgba(224,165,58,.12),transparent 70%)}
 .offer .chap{justify-content:center}
@@ -205,6 +229,7 @@ html:not(.film) .bar{display:none}
 .final .big{margin-top:30px}
 .final .te-line{margin-top:20px}
 .final .ctas{justify-content:center}
+.final .tel+.tel{margin-top:6px;font-size:13px}
 .final .tel{display:block;margin-top:16px;color:var(--mut);font-weight:600;font-size:15px}
 
 footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding:34px var(--gut);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
@@ -236,6 +261,11 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding:
   .stepno{font-size:96px}
   .faq{padding:90px 20px}
   .finder{padding:90px 20px 80px}
+  .team{padding:90px 20px}
+  .tiles{grid-template-columns:1fr}
+  .join{padding:80px 20px}
+  .join .in{grid-template-columns:1fr}
+  .join article{padding:26px 22px}
   .states{grid-template-columns:1fr;gap:34px}
   .offer{padding:90px 20px}
   .founder .about{font-size:14px;margin-top:20px}
@@ -289,6 +319,7 @@ html:not(.film) .beat+.beat{margin-top:40px}
   <a href="#top" class="logo" aria-label="2True Telugu Matrimony home"><span class="dot">2</span><span class="name"><span>2<b>True</b></span><small>Telugu Matrimony</small></span></a>
   <nav class="links" aria-label="Main">
     <a href="#how">How it works</a>
+    <a href="#register">Register</a>
     <a href="#find">Branches</a>
     <a href="#about">About</a>
     <a href="#faq">FAQ</a>
@@ -466,11 +497,51 @@ html:not(.film) .beat+.beat{margin-top:40px}
       <span class="chap">Branch finder</span>
       <p class="big">25 branches. <em>Find yours.</em></p>
       <p class="small">Planned locations across Andhra Pradesh and Telangana. Tap a branch to see it on the map. Addresses and phone numbers will be added as each branch is confirmed.</p>
+      <figure class="mapcard">
+        <a href="images/branch-map.webp" target="_blank" rel="noopener"><img src="images/branch-map.webp" width="1600" height="1146" loading="lazy" alt="2True verification branch network: 25 branches, 15 in Andhra Pradesh and 10 in Telangana, with road distances between connected branches, two branches in Visakhapatnam and three in Hyderabad"></a>
+        <figcaption>Planned branch network · tap the map to open it full size</figcaption>
+      </figure>
       <div class="states">
         <div class="state"><h3>Andhra Pradesh <b>15</b></h3><div class="cities"><button type="button" data-state="Andhra Pradesh">Srikakulam</button><button type="button" data-state="Andhra Pradesh">Dwaraka Nagar, Visakhapatnam</button><button type="button" data-state="Andhra Pradesh">Gajuwaka, Visakhapatnam</button><button type="button" data-state="Andhra Pradesh">Kakinada</button><button type="button" data-state="Andhra Pradesh">Rajamahendravaram</button><button type="button" data-state="Andhra Pradesh">Bhimavaram</button><button type="button" data-state="Andhra Pradesh">Vijayawada</button><button type="button" data-state="Andhra Pradesh">Guntur</button><button type="button" data-state="Andhra Pradesh">Ongole</button><button type="button" data-state="Andhra Pradesh">Nellore</button><button type="button" data-state="Andhra Pradesh">Tirupati</button><button type="button" data-state="Andhra Pradesh">Kadapa</button><button type="button" data-state="Andhra Pradesh">Nandyal</button><button type="button" data-state="Andhra Pradesh">Kurnool</button><button type="button" data-state="Andhra Pradesh">Anantapur</button></div></div>
         <div class="state"><h3>Telangana <b>10</b></h3><div class="cities"><button type="button" data-state="Telangana">Nizamabad</button><button type="button" data-state="Telangana">Kukatpally, Hyderabad</button><button type="button" data-state="Telangana">Panjagutta, Hyderabad</button><button type="button" data-state="Telangana">LB Nagar, Hyderabad</button><button type="button" data-state="Telangana">Nalgonda</button><button type="button" data-state="Telangana">Khammam</button><button type="button" data-state="Telangana">Warangal</button><button type="button" data-state="Telangana">Karimnagar</button><button type="button" data-state="Telangana">Ramagundam</button><button type="button" data-state="Telangana">Mahabubnagar</button></div></div>
       </div>
       <div class="bcard" id="bcard" aria-live="polite" hidden></div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="team" id="team">
+    <div class="in">
+      <span class="chap">The team</span>
+      <p class="big">The people <em>behind 2True.</em></p>
+      <div class="tiles">
+        <article><b>Founder &amp; CEO</b><h3>Peddinti Ashok</h3><p>Leads product strategy and the rollout of 2True's verification network.</p></article>
+        <article><b>Co-Founder</b><h3>To be announced</h3><p>Details will be shared soon.</p></article>
+        <article><b>Technical team</b><h3>Apps and tools</h3><p>Builds the mobile apps, verification tools, profile privacy controls and reporting features.</p></article>
+        <article><b>Business and operations</b><h3>Branches and support</h3><p>Runs branch operations, verification training, customer support and fraud review.</p></article>
+        <article class="wide"><b>Head office</b><h3>Kukatpally, Hyderabad</h3><p>Planned head office for product, operations and support, with its own verification counter for candidates.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- REGISTER + LOG IN -->
+  <section class="join" id="register">
+    <div class="in">
+      <article>
+        <span class="chap">Register</span>
+        <p class="mid">Three things to <em>get started.</em></p>
+        <ol>
+          <li><span><b>Download the app</b> from Google Play or the App Store once it is live.</span></li>
+          <li><span><b>Verify your mobile number</b> by OTP, add your basic details, choose a nearby branch and get your Profile ID.</span></li>
+          <li><span><b>Visit the branch</b> with your Profile ID and original documents. Check the document checklist in the app first.</span></li>
+        </ol>
+      </article>
+      <article id="login">
+        <span class="chap">Log in</span>
+        <p class="mid">Already <em>verified?</em></p>
+        <p class="small">Once your profile is activated, log in to the 2True app with your registered mobile number and password. Forgot it? Use Forgot Password to reset it with an OTP.</p>
+        <p class="note">App links will be added at launch.</p>
+      </article>
     </div>
   </section>
 
@@ -499,6 +570,7 @@ html:not(.film) .beat+.beat{margin-top:40px}
     <p class="te-line">నిజమైన వ్యక్తితో మీ జీవితాన్ని మొదలుపెట్టండి.</p>
     <div class="ctas"><a class="btn btn-haldi wa" href="https://wa.me/919502718181" target="_blank" rel="noopener">Message us on WhatsApp</a></div>
     <span class="tel">+91 95027 18181 · Launching soon on Google Play and the App Store</span>
+    <span class="tel">Help email and customer care number will be published before launch.</span>
   </section>
 </main>
 
